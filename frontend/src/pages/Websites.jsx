@@ -17,7 +17,24 @@ const Websites = () => {
   };
 
   useEffect(() => {
-    fetchWebsites();
+    let ignore = false;
+
+    const loadWebsites = async () => {
+      try {
+        const { data } = await api.get('/websites');
+        if (!ignore) {
+          setWebsites(data);
+        }
+      } catch (error) {
+        console.error('Error fetching websites:', error);
+      }
+    };
+
+    loadWebsites();
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const handleAddWebsite = async (e) => {
