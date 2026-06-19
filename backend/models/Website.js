@@ -10,6 +10,10 @@ const websiteSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  startUrl: {
+    type: String,
+    required: true,
+  },
   verificationToken: {
     type: String,
     required: true,
@@ -21,9 +25,24 @@ const websiteSchema = new mongoose.Schema({
   lastCrawledAt: {
     type: Date,
     default: null,
+  },
+  crawlStatus: {
+    type: String,
+    enum: ['idle', 'queued', 'crawling', 'completed', 'failed'],
+    default: 'idle',
+  },
+  lastCrawlError: {
+    type: String,
+    default: null,
   }
 }, {
   timestamps: true,
+});
+
+websiteSchema.pre('validate', function () {
+  if (!this.startUrl && this.domain) {
+    this.startUrl = `https://${this.domain}`;
+  }
 });
 
 const Website = mongoose.model('Website', websiteSchema);

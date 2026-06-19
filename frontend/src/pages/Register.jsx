@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../services/api';
+import { setSession } from '../services/auth';
 
 const Register = () => {
   const [name, setName] = useState('');
@@ -13,8 +14,7 @@ const Register = () => {
     e.preventDefault();
     try {
       const { data } = await api.post('/auth/register', { name, email, password });
-      localStorage.setItem('token', data.token);
-      localStorage.setItem('user', JSON.stringify(data));
+      setSession(data);
       navigate('/');
       window.location.reload();
     } catch (err) {
@@ -25,8 +25,7 @@ const Register = () => {
           email,
           token: `local-demo-${Date.now()}`,
         };
-        localStorage.setItem('token', localUser.token);
-        localStorage.setItem('user', JSON.stringify(localUser));
+        setSession(localUser);
         navigate('/');
         window.location.reload();
         return;

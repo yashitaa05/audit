@@ -13,6 +13,10 @@ const pageSchema = new mongoose.Schema({
   title: {
     type: String,
   },
+  statusCode: {
+    type: Number,
+    default: null,
+  },
   metaDescription: {
     type: String,
   },
@@ -23,6 +27,45 @@ const pageSchema = new mongoose.Schema({
   isIndexed: {
     type: Boolean,
     default: false,
+  },
+  wordCount: {
+    type: Number,
+    default: 0,
+  },
+  schemaTypes: {
+    type: [String],
+    default: [],
+  },
+  issues: {
+    type: [String],
+    default: [],
+  },
+  checks: {
+    type: [{
+      key: String,
+      label: String,
+      category: String,
+      status: {
+        type: String,
+        enum: ['pass', 'warning', 'fail'],
+      },
+      impact: String,
+      evidence: String,
+      weight: Number,
+    }],
+    default: [],
+  },
+  lastCrawlRun: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'CrawlRun',
+    default: null,
+  },
+  scores: {
+    seo: { type: Number, default: 0 },
+    geo: { type: Number, default: 0 },
+    aeo: { type: Number, default: 0 },
+    llmo: { type: Number, default: 0 },
+    health: { type: Number, default: 0 },
   },
   lastCrawledAt: {
     type: Date,
